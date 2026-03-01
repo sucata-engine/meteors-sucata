@@ -1,17 +1,15 @@
-local Player = require("player")
-local Meteor = require("meteor")
-local UI = require("ui")
+require("config")
+require("behaviours")
 
-sucata.window.set_window_size(512, 512)
-sucata.window.set_window_title("Meteors Sucata")
-sucata.window.set_keep_aspect(1)
-sucata.window.show_debug_info(true)
+local player = require("entities.player")
+local game_manager = require("entities.game_manager")
+local meteor = require("entities.meteor")
 
-Life = 5
 Points = 0
+Life = 5
 
 function SpawnMeteor()
-	sucata.scene.spawn(Meteor())
+	sucata.scene.spawn(meteor)
 end
 
 sucata.time.create_timer(SpawnMeteor, {
@@ -20,4 +18,5 @@ sucata.time.create_timer(SpawnMeteor, {
 	auto_start = true
 })
 
-sucata.scene.load_scene({ Player(32, 480), UI() })
+sucata.scene.spawn(player)
+sucata.scene.spawn(game_manager)

@@ -1,43 +1,27 @@
-local Object = require("classic")
+Bullet = {}
 
-local Bullet = Object:extend()
-
-function Bullet:new(x, y, speed)
-	self.x = x
-	self.y = y
-	self.speed = speed or 300
-end
-
-function Bullet:init()
+function Bullet.init(state)
+	state.speed = state.speed or 300
+	state.width = state.width or 16
+	state.height = state.height or 16
 	sucata.audio.play({
 		sound = "src://sounds/shoot.ogg",
 		group = "sfx",
 	})
 end
 
-function Bullet:draw()
-	sucata.graphic.draw_rect({
-		x = self.x,
-		y = self.y,
-		width = 16,
-		height = 16,
-		texture = "src://sprites/bullet.png",
-		origin = 0.5
-	})
-end
-
-function Bullet:update()
-	self.y = self.y - self.speed * sucata.time.get_delta()
-	if self.y < -16 then
-		sucata.scene.destroy(self)
+function Bullet.tick(state)
+	state.y = state.y - state.speed * sucata.time.get_delta()
+	if state.y < -16 then
+		sucata.scene.destroy(state)
 	end
 
 	local meteors = sucata.scene.get_entities_by_tag("meteor")
 	for _, id in ipairs(meteors) do
 		local meteor = sucata.scene.find_by_id(id)
 		if meteor and sucata.math.overlapping({
-					x = self.x - 8,
-					y = self.y - 8,
+					x = state.x - 8,
+					y = state.y - 8,
 					width = 16,
 					height = 16
 				}, {
@@ -51,10 +35,8 @@ function Bullet:update()
 				sucata.events.emit("meteor_destroyed", meteor)
 				sucata.scene.destroy(meteor)
 			end
-			sucata.scene.destroy(self)
+			sucata.scene.destroy(state)
 			break
 		end
 	end
 end
-
-return Bullet

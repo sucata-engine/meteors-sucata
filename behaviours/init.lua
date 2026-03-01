@@ -1,0 +1,6 @@
+require("behaviours.bullet")
+require("behaviours.draw_sprite")
+require("behaviours.game_manager")
+require("behaviours.meteor")
+require("behaviours.player")
+require("behaviours.player_ui")
