@@ -1,11 +1,9 @@
-local game_manager = {
-	state = {
-		life = 5,
-	},
+return {
+	state = {},
 	behaviours = {
-		GameManager,
-		PlayerUI
+		Behaviours.PlayerHealth,
+		Behaviours.PlayerPoints,
+		Behaviours.MeteorSpawner,
+		Behaviours.DrawPlayerUi
 	}
 }
-
-return game_manager

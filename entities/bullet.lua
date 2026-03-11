@@ -1,16 +1,16 @@
-local function bullet(x, y)
+local function bullet(x,y)
 	return {
 		state = {
-			texture = "src://sprites/bullet.png",
-			atlas_size = nil,
 			x = x,
 			y = y,
+			texture = "src://sprites/bullet.png",
 			width = 16,
 			height = 16
 		},
 		behaviours = {
-			Bullet,
-			DrawSprite
+			Behaviours.Bullet, -- Call the bullet behaviour
+			Behaviours.ApplyForces, -- Call the ApplyForces behaviour
+			Behaviours.DrawSprite, -- Call the draw sprite to renders meteor
 		}
 	}
 end
