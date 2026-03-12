@@ -2,14 +2,6 @@ require("config")
 
 Behaviours = require("behaviours")
 
-local music = require("entities.music")
-sucata.scene.spawn(music())
-
-local game_manager = require("entities.game_manager")
-sucata.scene.spawn(game_manager)
-
-local Player = require("entities.player")
-sucata.scene.spawn(Player(480, 500))
-
-local meteor = require("entities.meteor")
-sucata.scene.spawn(meteor(300, 100))
+local game_scene = require("scenes.game")
+local game_over_scene = require("scenes.game_over")
+sucata.scene.load_scene(game_over_scene())

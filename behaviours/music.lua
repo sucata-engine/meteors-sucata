@@ -7,5 +7,10 @@ return {
 				volume = 0.5
 			})
 		end
+	end,
+	free = function(state)
+		if state.music_id then
+			sucata.audio.stop(state.music_id)
+		end
 	end
 }
