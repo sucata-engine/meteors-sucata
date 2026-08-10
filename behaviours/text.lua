@@ -10,6 +10,7 @@ return {
 				align = "center",
 				scale = 2,
 				fixed = true,
+				z_index = 1,
 				x = state.x,
 				y = state.y
 			})

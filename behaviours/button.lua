@@ -14,8 +14,8 @@ return {
 			width = state.width,
 			height = state.height
 		})
-		if state.is_hover and sucata.input.is_pressed("mouse_left") then
-			print("clicado")
+		if state.is_hover and sucata.input.is_pressed("mouse_left") and state.on_click then
+			state.on_click()
 		end
 	end,
 	draw = function(state)
