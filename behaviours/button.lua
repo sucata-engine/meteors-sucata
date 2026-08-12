@@ -25,7 +25,7 @@ return {
 			width = state.width,
 			height = state.height,
 			origin = 0.5,
-			color = state.is_hover and "#202020" or "#303030",
+			color = state.is_hover and {0.2,0.2,0.2} or {0.3,0.3,0.3},
 			fixed = true,
 		})
 	end
