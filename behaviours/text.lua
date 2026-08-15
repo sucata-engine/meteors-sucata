@@ -1,3 +1,4 @@
+---@type Behaviour
 return {
 	init = function(state)
 		state.x = state.x or 0

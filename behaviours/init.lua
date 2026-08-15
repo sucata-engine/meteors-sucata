@@ -1,17 +1,16 @@
+-- Aggregator: generic behaviours by file name + one key per entity subfolder.
+-- Always reach a behaviour through this table, never with a direct require of the file:
+-- Sucata reuses behaviours that share the same Lua table pointer.
 return {
-	ApplyForces = require("behaviours.apply_forces"),
-	Bullet = require("behaviours.bullet"),
-	Button = require("behaviours.button"),
-	DrawPlayerUi = require("behaviours.draw_player_ui"),
-	DrawSprite = require("behaviours.draw_sprite"),
-	Inclination = require("behaviours.inclination"),
-	Player = require("behaviours.player"),
-	Meteor = require("behaviours.meteor"),
-	MeteorSpawner = require("behaviours.meteor_spawner"),
-	Music = require("behaviours.music"),
-	PlayerHealth = require("behaviours.player_health"),
-	PlayerPoints = require("behaviours.player_points"),
-	RandomStartPosition = require("behaviours.random_start_position"),
-	Shooter = require("behaviours.shooter"),
-	Text = require("behaviours.text"),
+	button                = require("behaviours.button"),
+	draw_sprite           = require("behaviours.draw_sprite"),
+	forces                = require("behaviours.forces"),
+	music                 = require("behaviours.music"),
+	random_start_position = require("behaviours.random_start_position"),
+	text                  = require("behaviours.text"),
+
+	bullet       = require("behaviours.bullet"),
+	game_manager = require("behaviours.game_manager"),
+	meteor       = require("behaviours.meteor"),
+	player       = require("behaviours.player"),
 }

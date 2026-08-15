@@ -1,3 +1,4 @@
+---@type Behaviour
 return {
 	init = function(state)
 		state.x = state.x or 0
@@ -14,6 +15,7 @@ return {
 			width = state.width,
 			height = state.height
 		})
+
 		if state.is_hover and sucata.input.is_pressed("mouse_left") and state.on_click then
 			state.on_click()
 		end
@@ -25,7 +27,7 @@ return {
 			width = state.width,
 			height = state.height,
 			origin = 0.5,
-			color = state.is_hover and {0.2,0.2,0.2} or {0.3,0.3,0.3},
+			color = state.is_hover and { 0.2, 0.2, 0.2 } or { 0.3, 0.3, 0.3 },
 			fixed = true,
 		})
 	end

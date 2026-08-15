@@ -1,4 +1,7 @@
+local behaviours = require("behaviours")
+
 local function button(x, y, text, on_click)
+	---@type Entity
 	return {
 		state = {
 			x = x,
@@ -9,8 +12,8 @@ local function button(x, y, text, on_click)
 			on_click = on_click
 		},
 		behaviours = {
-			Behaviours.Button,
-			Behaviours.Text,
+			behaviours.button,
+			behaviours.text,
 		}
 	}
 end

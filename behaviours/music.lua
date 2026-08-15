@@ -1,3 +1,4 @@
+---@type Behaviour
 return {
 	init = function(state)
 		if state.music then
